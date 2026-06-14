@@ -1,0 +1,302 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* VistorIA — brand palette (roxo) */
+    --background: 264 30% 98%;
+    --foreground: 260 30% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 260 30% 12%;
+
+    /* Roxo primário */
+    --primary: 263 83% 57%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 263 25% 95%;
+    --secondary-foreground: 260 25% 22%;
+
+    --muted: 263 18% 94%;
+    --muted-foreground: 263 14% 50%;
+
+    --accent: 263 80% 96%;
+    --accent-foreground: 263 83% 42%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 38 92% 14%;
+
+    --border: 263 18% 89%;
+    --input: 263 18% 89%;
+    --ring: 263 83% 57%;
+
+    --radius: 0.75rem;
+  }
+}
+
+/* VistorIA — Dark mode */
+.dark {
+  --background: 267 25% 8%;
+  --foreground: 263 15% 92%;
+
+  --card: 267 22% 13%;
+  --card-foreground: 263 15% 92%;
+
+  --primary: 263 83% 65%;
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 267 20% 18%;
+  --secondary-foreground: 263 15% 80%;
+
+  --muted: 267 18% 16%;
+  --muted-foreground: 263 12% 58%;
+
+  --accent: 263 50% 22%;
+  --accent-foreground: 263 80% 82%;
+
+  --destructive: 0 65% 55%;
+  --destructive-foreground: 0 0% 100%;
+
+  --success: 142 60% 42%;
+  --success-foreground: 0 0% 100%;
+
+  --warning: 38 90% 50%;
+  --warning-foreground: 38 92% 12%;
+
+  --border: 267 18% 20%;
+  --input: 267 18% 20%;
+  --ring: 263 83% 65%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-title, inherit);
+  }
+}
+
+/* PDF export: prevent content from overflowing card boundaries */
+#report-article * {
+  overflow-wrap: break-word;
+  word-break: break-word;
+  min-width: 0;
+}
+#report-article img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Toast slide-up animation */
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0)  scale(1); }
+}
+
+/* Print styles — browser Ctrl+P and PDF export */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .print-break {
+    page-break-before: always;
+  }
+  body {
+    background: #fff !important;
+  }
+  .print-shadow-none {
+    box-shadow: none !important;
+    border: 1px solid #e5e7eb !important;
+  }
+  /* Preserve brand colors (backgrounds, badges, status indicators) */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  @page {
+    margin: 1cm;
+  }
+
+  /* ── Page-break rules — prevent content from being sliced mid-element ── */
+  tr     { break-inside: avoid; page-break-inside: avoid; }
+  figure { break-inside: avoid; page-break-inside: avoid; }
+  h2, h3 { break-after: avoid;  page-break-after:  avoid; }
+
+  /* ── Force light-mode CSS variables when printing with dark theme active ── */
+  :root, .dark {
+    --background:          264 30% 98%;
+    --foreground:          260 30% 12%;
+    --card:                0 0% 100%;
+    --card-foreground:     260 30% 12%;
+    --primary:             263 83% 57%;
+    --primary-foreground:  0 0% 100%;
+    --secondary:           263 25% 95%;
+    --secondary-foreground:260 25% 22%;
+    --muted:               263 18% 94%;
+    --muted-foreground:    263 14% 50%;
+    --accent:              263 80% 96%;
+    --accent-foreground:   263 83% 42%;
+    --destructive:         0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --success:             142 71% 45%;
+    --success-foreground:  0 0% 100%;
+    --warning:             38 92% 50%;
+    --warning-foreground:  38 92% 14%;
+    --border:              263 18% 89%;
+    --input:               263 18% 89%;
+    --ring:                263 83% 57%;
+  }
+
+  /* ── Undo hardcoded dark-mode bg / text / border overrides (our globals) ── */
+  .dark .bg-white          { background-color: #fff !important; }
+  .dark .bg-green-50,
+  .dark .bg-green-100      { background-color: rgb(220 252 231) !important; }
+  .dark .bg-amber-50,
+  .dark .bg-amber-100      { background-color: rgb(254 243 199) !important; }
+  .dark .bg-red-50,
+  .dark .bg-red-100        { background-color: rgb(254 226 226) !important; }
+  .dark .bg-blue-50,
+  .dark .bg-blue-100       { background-color: rgb(219 234 254) !important; }
+  .dark .bg-purple-50,
+  .dark .bg-purple-100     { background-color: rgb(243 232 255) !important; }
+
+  .dark .text-green-700,
+  .dark .text-green-800    { color: rgb(21 128 61)  !important; }
+  .dark .text-amber-700,
+  .dark .text-amber-800    { color: rgb(146 64 14)  !important; }
+  .dark .text-red-600,
+  .dark .text-red-700      { color: rgb(185 28 28)  !important; }
+  .dark .text-blue-700,
+  .dark .text-blue-800     { color: rgb(29 78 216)  !important; }
+  .dark .text-purple-700,
+  .dark .text-purple-800   { color: rgb(107 33 168) !important; }
+
+  .dark .border-green-200  { border-color: rgb(187 247 208) !important; }
+  .dark .border-amber-200  { border-color: rgb(253 230 138) !important; }
+  .dark .border-red-200    { border-color: rgb(254 202 202) !important; }
+  .dark .border-blue-200   { border-color: rgb(191 219 254) !important; }
+  .dark .border-purple-200 { border-color: rgb(233 213 255) !important; }
+
+  /* ── Undo Tailwind dark: variants used in the report page and badges ── */
+  /* Badge — neutral */
+  .dark .dark\:bg-gray-800        { background-color: rgb(243 244 246) !important; }
+  .dark .dark\:text-gray-300      { color: rgb(75 85 99)       !important; }
+  .dark .dark\:border-gray-700    { border-color: rgb(229 231 235) !important; }
+  /* Badge — info */
+  .dark .dark\:bg-violet-900\/40  { background-color: rgb(237 233 254) !important; }
+  .dark .dark\:text-violet-300    { color: rgb(109 40 217)     !important; }
+  .dark .dark\:border-violet-800\/60 { border-color: rgb(221 214 254) !important; }
+  /* Badge — success */
+  .dark .dark\:bg-green-950\/50   { background-color: rgb(220 252 231) !important; }
+  .dark .dark\:text-green-400     { color: rgb(21 128 61)      !important; }
+  .dark .dark\:border-green-900\/60 { border-color: rgb(187 247 208) !important; }
+  /* Badge — warning */
+  .dark .dark\:bg-amber-950\/50   { background-color: rgb(254 243 199) !important; }
+  .dark .dark\:text-amber-400     { color: rgb(146 64 14)      !important; }
+  .dark .dark\:border-amber-900\/60 { border-color: rgb(253 230 138) !important; }
+  /* Badge — danger */
+  .dark .dark\:bg-red-950\/50     { background-color: rgb(254 226 226) !important; }
+  .dark .dark\:text-red-400       { color: rgb(185 28 28)      !important; }
+  .dark .dark\:border-red-900\/60 { border-color: rgb(254 202 202) !important; }
+  /* Badge — purple */
+  .dark .dark\:bg-purple-950\/50  { background-color: rgb(243 232 255) !important; }
+  .dark .dark\:text-purple-400    { color: rgb(107 33 168)     !important; }
+  .dark .dark\:border-purple-900\/60 { border-color: rgb(233 213 255) !important; }
+  /* Report page — presential visit banner */
+  .dark .dark\:bg-amber-950\/40   { background-color: rgb(255 251 235) !important; }
+  .dark .dark\:border-amber-900\/50 { border-color: rgb(253 230 138) !important; }
+  .dark .dark\:bg-green-950\/40   { background-color: rgb(240 253 244) !important; }
+  .dark .dark\:border-green-900\/50 { border-color: rgb(187 247 208) !important; }
+}
+
+/* ── Dark mode: override hardcoded Tailwind status/alert colors ────────────
+   ALL rules here are wrapped in @media screen so they never affect printing.
+───────────────────────────────────────────────────────────────────────── */
+@media screen {
+  .dark .bg-white {
+    background-color: hsl(var(--card)) !important;
+  }
+
+  .dark .bg-green-50,
+  .dark .bg-green-100 {
+    background-color: rgb(5 46 22 / 0.4) !important;
+  }
+  .dark .bg-amber-50,
+  .dark .bg-amber-100 {
+    background-color: rgb(69 26 3 / 0.4) !important;
+  }
+  .dark .bg-red-50,
+  .dark .bg-red-100 {
+    background-color: rgb(69 10 10 / 0.4) !important;
+  }
+  .dark .bg-blue-50,
+  .dark .bg-blue-100 {
+    background-color: rgb(8 47 73 / 0.4) !important;
+  }
+  .dark .bg-purple-50,
+  .dark .bg-purple-100 {
+    background-color: rgb(46 16 101 / 0.4) !important;
+  }
+
+  .dark .text-green-700,
+  .dark .text-green-800 {
+    color: rgb(74 222 128) !important;
+  }
+  .dark .text-amber-700,
+  .dark .text-amber-800 {
+    color: rgb(251 191 36) !important;
+  }
+  .dark .text-red-600,
+  .dark .text-red-700 {
+    color: rgb(252 165 165) !important;
+  }
+  .dark .text-blue-700,
+  .dark .text-blue-800 {
+    color: rgb(147 197 253) !important;
+  }
+  .dark .text-purple-700,
+  .dark .text-purple-800 {
+    color: rgb(196 181 253) !important;
+  }
+
+  .dark .border-green-200 {
+    border-color: rgb(21 128 61 / 0.35) !important;
+  }
+  .dark .border-amber-200 {
+    border-color: rgb(180 83 9 / 0.35) !important;
+  }
+  .dark .border-red-200 {
+    border-color: rgb(185 28 28 / 0.35) !important;
+  }
+  .dark .border-blue-200 {
+    border-color: rgb(29 78 216 / 0.35) !important;
+  }
+  .dark .border-purple-200 {
+    border-color: rgb(126 34 206 / 0.35) !important;
+  }
+}
+
+/* Scrollbar roxo */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(263 40% 75%);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
